@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRAFT & ROAST | กาแฟและเบเกอรี่พรีเมียม</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Prompt & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Prompt', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF8F5',
+              100: '#F4EFE6',
+              200: '#E8DFD1',
+              300: '#D8C7B0',
+            },
+            coffee: {
+              400: '#9A7B5F',
+              500: '#7B5E42',
+              600: '#634A32',
+              700: '#4A3623',
+              800: '#352618',
+              900: '#23180F',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for minimalist look */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4EFE6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #9A7B5F;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #634A32;
+    }
+  </style>
+</head>
+<body class="bg-cream-50 text-coffee-900 antialiased selection:bg-coffee-600 selection:text-white">
+
+  <!-- Announcement Bar -->
+  <div class="bg-coffee-900 text-cream-100 text-xs sm:text-sm py-2 px-4 text-center">
+    <p>
+      ส่งฟรีทั่วประเทศเมื่อช้อปครบ <strong>฿500</strong> | ลูกค้าใหม่ใช้โค้ด
+      <span class="bg-cream-100/15 px-2 py-0.5 rounded font-semibold tracking-wide text-amber-300">WELCOME10</span>
+      รับส่วนลด 10%
+    </p>
+  </div>
+
+  <!-- 1. Navbar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-cream-200 transition-shadow" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20 gap-4">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
+          <div class="w-10 h-10 rounded-xl bg-coffee-800 text-cream-50 flex items-center justify-center shadow-sm group-hover:bg-coffee-700 transition">
+            <i data-lucide="coffee" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span class="block text-lg font-bold tracking-wider leading-none text-coffee-900">CRAFT &amp; ROAST</span>
+            <span class="block text-[10px] tracking-[0.2em] text-coffee-500 mt-1 uppercase">Specialty Coffee</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-coffee-700">
+          <a href="#home" class="hover:text-coffee-900 transition">หน้าแรก</a>
+          <a href="#products" class="hover:text-coffee-900 transition">สินค้า</a>
+          <a href="#promo" class="hover:text-coffee-900 transition">โปรโมชัน</a>
+          <a href="#about" class="hover:text-coffee-900 transition">เกี่ยวกับเรา</a>
+        </nav>
+
+        <!-- Search & Cart -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-1 lg:flex-none justify-end">
+          <!-- Search Bar (Desktop & Tablet) -->
+          <div class="relative hidden sm:block w-full max-w-[220px] md:max-w-[260px]">
+            <i data-lucide="search" class="w-4 h-4 text-coffee-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="ค้นหาเมล็ดกาแฟ, เบเกอรี่..."
+              class="w-full pl-9 pr-4 py-2 text-sm bg-cream-50 border border-cream-200 rounded-full focus:outline-none focus:ring-2 focus:ring-coffee-500/30 focus:border-coffee-500 transition placeholder:text-coffee-400/80"
+            />
+          </div>
+
+          <!-- Cart Button -->
+          <button
+            id="openCartBtn"
+            aria-label="เปิดตะกร้าสินค้า"
+            class="relative flex items-center gap-2 bg-coffee-800 hover:bg-coffee-700 text-white px-3.5 py-2.5 rounded-full text-sm font-medium transition shadow-sm active:scale-95"
+          >
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">ตะกร้า</span>
+            <span
+              id="cartBadge"
+              class="bg-amber-400 text-coffee-900 text-xs font-bold min-w-[20px] h-5 px-1.5 rounded-full flex items-center justify-center"
+            >0</span>
+          </button>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            aria-label="เปิดเมนู"
+            class="lg:hidden p-2 rounded-xl text-coffee-800 hover:bg-cream-100 transition"
+          >
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Search & Nav Drawer -->
+      <div id="mobileMenu" class="hidden lg:hidden pb-4 pt-2 border-t border-cream-200 space-y-3">
+        <div class="relative sm:hidden">
+          <i data-lucide="search" class="w-4 h-4 text-coffee-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="mobileSearchInput"
+            placeholder="ค้นหาสินค้า..."
+            class="w-full pl-9 pr-4 py-2.5 text-sm bg-cream-50 border border-cream-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-coffee-500/30 focus:border-coffee-500"
+          />
+        </div>
+        <nav class="flex flex-col space-y-1 text-sm font-medium text-coffee-700">
+          <a href="#home" class="px-3 py-2 rounded-lg hover:bg-cream-100">หน้าแรก</a>
+          <a href="#products" class="px-3 py-2 rounded-lg hover:bg-cream-100">สินค้าทั้งหมด</a>
+          <a href="#promo" class="px-3 py-2 rounded-lg hover:bg-cream-100">โปรโมชัน</a>
+          <a href="#about" class="px-3 py-2 rounded-lg hover:bg-cream-100">เกี่ยวกับเรา</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. Hero Banner -->
+    <section id="home" class="relative overflow-hidden bg-coffee-900 text-white">
+      <div class="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=80"
+          onerror="this.src='https://placehold.co/1600x800/352618/F4EFE6?text=CRAFT+%26+ROAST'"
+          alt="กาแฟสดและเบเกอรี่ CRAFT & ROAST"
+          class="w-full h-full object-cover opacity-45"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-coffee-900/95 via-coffee-900/70 to-transparent"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+        <div class="max-w-2xl space-y-6">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-medium">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            คั่วใหม่ทุกสัปดาห์ พร้อมส่งตรงถึงบ้านคุณ
+          </span>
+          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight tracking-tight">
+            สัมผัสรสชาติกาแฟ<br />
+            <span class="text-amber-300">คราฟต์แท้</span> ในทุกเช้าวันใหม่
+          </h1>
+          <p class="text-cream-100/90 text-base sm:text-lg leading-relaxed max-w-xl font-light">
+            คัดสรรเมล็ดกาแฟอาราบิก้าเกรดพรีเมียมจากแหล่งปลูกคุณภาพ พร้อมเบเกอรี่อบสดใหม่จากเตาทุกวัน และอุปกรณ์ชงกาแฟสำหรับคอกาแฟตัวจริง
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#products"
+              class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-coffee-900 font-semibold px-7 py-3.5 rounded-full transition shadow-lg shadow-black/20 active:scale-95"
+            >
+              เลือกซื้อสินค้าเลย
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <button
+              onclick="copyPromoCode('WELCOME10')"
+              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-medium px-6 py-3.5 rounded-full backdrop-blur-sm transition"
+            >
+              <i data-lucide="ticket" class="w-4 h-4 text-amber-300"></i>
+              คัดลอกโค้ด WELCOME10
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Trust Badges -->
+    <section id="about" class="bg-white border-b border-cream-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-cream-100 text-coffee-700 flex items-center justify-center shrink-0">
+              <i data-lucide="truck" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-coffee-900 text-sm sm:text-base">จัดส่งไว</h3>
+              <p class="text-xs sm:text-sm text-coffee-500 mt-0.5">ส่งฟรีเมื่อซื้อครบ ฿500</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-cream-100 text-coffee-700 flex items-center justify-center shrink-0">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-coffee-900 text-sm sm:text-base">รับประกันคุณภาพ</h3>
+              <p class="text-xs sm:text-sm text-coffee-500 mt-0.5">เมล็ดคั่วสดใหม่ 100%</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-cream-100 text-coffee-700 flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-coffee-900 text-sm sm:text-base">ชำระเงินปลอดภัย</h3>
+              <p class="text-xs sm:text-sm text-coffee-500 mt-0.5">รองรับพร้อมเพย์ บัตร &amp; COD</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-3.5">
+            <div class="w-11 h-11 rounded-2xl bg-cream-100 text-coffee-700 flex items-center justify-center shrink-0">
+              <i data-lucide="headphones" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-semibold text-coffee-900 text-sm sm:text-base">ซัพพอร์ต 24 ชม.</h3>
+              <p class="text-xs sm:text-sm text-coffee-500 mt-0.5">ทีมงานพร้อมให้คำแนะนำ</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Filter & 4. Product Grid -->
+    <section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-semibold tracking-widest uppercase text-coffee-500">OUR MENU &amp; STORE</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-coffee-900 mt-1">สินค้าแนะนำของเรา</h2>
+        </div>
+        <!-- Sort Select -->
+        <div class="flex items-center gap-2 self-start md:self-auto">
+          <label for="sortSelect" class="text-sm text-coffee-600 shrink-0">เรียงตาม:</label>
+          <select
+            id="sortSelect"
+            class="bg-white border border-cream-200 text-coffee-900 text-sm rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-coffee-500/30 focus:border-coffee-500"
+          >
+            <option value="featured">แนะนำ</option>
+            <option value="price-asc">ราคาต่ำ - สูง</option>
+            <option value="price-desc">ราคาสูง - ต่ำ</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Product Count Info -->
+      <div class="flex items-center justify-between text-sm text-coffee-500 mb-6">
+        <p id="productCountText">แสดงสินค้าทั้งหมด</p>
+        <button id="clearSearchBtn" class="hidden text-coffee-700 underline hover:text-coffee-900">ล้างการค้นหา</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-cream-200">
+        <div class="w-16 h-16 mx-auto rounded-full bg-cream-100 text-coffee-500 flex items-center justify-center mb-4">
+          <i data-lucide="search-x" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-lg font-semibold text-coffee-900">ไม่พบสินค้าที่ค้นหา</h3>
+        <p class="text-sm text-coffee-500 mt-1">ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่อื่นดูนะครับ</p>
+        <button onclick="resetFilters()" class="mt-5 px-5 py-2.5 rounded-full bg-coffee-800 text-white text-sm font-medium hover:bg-coffee-700 transition">
+          ดูสินค้าทั้งหมด
+        </button>
+      </div>
+    </section>
+
+    <!-- Promo Banner Section -->
+    <section id="promo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-coffee-800 to-coffee-900 text-white p-8 sm:p-12 lg:p-16">
+        <div class="absolute right-0 top-0 bottom-0 w-1/2 opacity-20 hidden md:block">
+          <img
+            src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80"
+            onerror="this.style.display='none'"
+            alt="เมล็ดกาแฟคั่วสด"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="relative max-w-xl space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400 text-coffee-900 text-xs font-bold uppercase tracking-wider">
+            Special Offer
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-bold leading-tight">
+            รับส่วนลดทันที 10%<br />สำหรับการสั่งซื้อครั้งแรก
+          </h2>
+          <p class="text-cream-100/85 text-sm sm:text-base">
+            เพียงกรอกโค้ด <strong class="text-amber-300">WELCOME10</strong> ในหน้าตะกร้าสินค้า ใช้ได้กับสินค้าทุกหมวดหมู่ ไม่มีขั้นต่ำ!
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button
+              onclick="copyPromoCode('WELCOME10')"
+              class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-coffee-900 font-semibold px-6 py-3 rounded-full transition active:scale-95"
+            >
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              คัดลอกโค้ดส่วนลด
+            </button>
+            <a
+              href="#products"
+              class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-medium px-6 py-3 rounded-full transition"
+            >
+              ช้อปเลยตอนนี้
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="bg-coffee-900 text-cream-100 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- Brand Info -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-400 text-coffee-900 flex items-center justify-center">
+              <i data-lucide="coffee" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="block text-lg font-bold tracking-wider leading-none text-white">CRAFT &amp; ROAST</span>
+              <span class="block text-[10px] tracking-[0.2em] text-cream-300 mt-1 uppercase">Specialty Coffee</span>
+            </div>
+          </div>
+          <p class="text-sm text-cream-200/80 leading-relaxed">
+            ร้านกาแฟและเบเกอรี่พรีเมียม ที่ตั้งใจส่งมอบประสบการณ์กาแฟที่ดีที่สุดถึงมือคุณ พร้อมปรับแต่งสำหรับธุรกิจออนไลน์ของคุณได้ง่าย
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-400 hover:text-coffee-900 flex items-center justify-center transition">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-400 hover:text-coffee-900 flex items-center justify-center transition">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#" aria-label="Twitter" class="w-9 h-9 rounded-full bg-white/10 hover:bg-amber-400 hover:text-coffee-900 flex items-center justify-center transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">เมนูนำทาง</h4>
+          <ul class="space-y-2.5 text-sm text-cream-200/80">
+            <li><a href="#home" class="hover:text-amber-300 transition">หน้าแรก</a></li>
+            <li><a href="#products" class="hover:text-amber-300 transition">สินค้าทั้งหมด</a></li>
+            <li><a href="#promo" class="hover:text-amber-300 transition">โปรโมชันพิเศษ</a></li>
+            <li><a href="#about" class="hover:text-amber-300 transition">เกี่ยวกับเรา</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">ติดต่อเรา</h4>
+          <ul class="space-y-3 text-sm text-cream-200/80">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-amber-300 shrink-0 mt-0.5"></i>
+              <span>123/45 ถ.สุขุมวิท แขวงคลองตันเหนือ เขตวัฒนา กรุงเทพฯ 10110</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <span>02-123-4567</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-amber-300 shrink-0"></i>
+              <span>hello@craftandroast.co.th</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Newsletter -->
+        <div>
+          <h4 class="text-white font-semibold mb-4">รับข่าวสารโปรโมชัน</h4>
+          <p class="text-sm text-cream-200/80 mb-3">สมัครสมาชิกเพื่อรับโค้ดส่วนลดและข่าวสารเมล็ดกาแฟคั่วใหม่ก่อนใคร</p>
+          <form id="newsletterForm" class="flex gap-2">
+            <input
+              type="email"
+              required
+              placeholder="อีเมลของคุณ"
+              class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-cream-300/60 focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <button
+              type="submit"
+              class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-coffee-900 font-semibold text-sm transition shrink-0"
+            >
+              สมัคร
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-cream-300/70">
+        <p>© 2026 CRAFT &amp; ROAST. สงวนลิขสิทธิ์ทั้งหมด</p>
+        <p>เว็บไซต์ต้นแบบ E-Commerce พร้อมใช้งานด้านพาณิชย์</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 5. Product Quick View Modal -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-coffee-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button
+        id="closeProductModal"
+        aria-label="ปิดหน้าต่าง"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/90 hover:bg-cream-100 text-coffee-800 flex items-center justify-center shadow transition"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <div id="productModalContent" class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Slide-over Cart Drawer -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden bg-coffee-900/50 backdrop-blur-sm transition-opacity"></div>
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-cream-200">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-coffee-800"></i>
+        <h2 class="text-lg font-bold text-coffee-900">ตะกร้าสินค้า</h2>
+        <span id="drawerCartCount" class="text-xs font-semibold bg-cream-100 text-coffee-700 px-2 py-0.5 rounded-full">0 ชิ้น</span>
+      </div>
+      <button id="closeCartBtn" aria-label="ปิดตะกร้า" class="p-2 rounded-full hover:bg-cream-100 text-coffee-700 transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-6 py-3 bg-cream-50 border-b border-cream-200">
+      <p id="freeShippingText" class="text-xs text-coffee-700 mb-1.5"></p>
+      <div class="w-full h-1.5 bg-cream-200 rounded-full overflow-hidden">
+        <div id="freeShippingBar" class="h-full bg-coffee-700 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cartFooter" class="border-t border-cream-200 px-6 py-5 bg-cream-50 space-y-4">
+      <!-- Coupon Form -->
+      <div>
+        <div class="flex gap-2">
+          <input
+            type="text"
+            id="couponInput"
+            placeholder="กรอกโค้ดส่วนลด (เช่น WELCOME10)"
+            class="flex-1 px-3.5 py-2 text-sm bg-white border border-cream-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-coffee-500/30 uppercase"
+          />
+          <button
+            id="applyCouponBtn"
+            class="px-4 py-2 rounded-xl bg-coffee-700 hover:bg-coffee-800 text-white text-sm font-medium transition shrink-0"
+          >
+            ใช้โค้ด
+          </button>
+        </div>
+        <p id="couponMessage" class="text-xs mt-1.5 hidden"></p>
+      </div>
+
+      <!-- Totals -->
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-coffee-600">
+          <span>ยอดรวมย่อย (Subtotal)</span>
+          <span id="subtotalText">฿0</span>
+        </div>
+        <div id="discountRow" class="hidden flex justify-between text-emerald-600 font-medium">
+          <span>ส่วนลด (<span id="appliedCodeText"></span>)</span>
+          <span id="discountText">-฿0</span>
+        </div>
+        <div class="flex justify-between text-coffee-600">
+          <span>ค่าจัดส่ง</span>
+          <span id="shippingText">฿0</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-coffee-900 pt-2 border-t border-cream-200">
+          <span>ยอดสุทธิ (Total)</span>
+          <span id="totalText">฿0</span>
+        </div>
+      </div>
+
+      <button
+        id="checkoutBtn"
+        class="w-full py-3.5 rounded-full bg-coffee-800 hover:bg-coffee-700 text-white font-semibold transition shadow-md active:scale-[0.98]"
+      >
+        ดำเนินการสั่งซื้อ
+      </button>
+    </div>
+  </aside>
+
+  <!-- 7. Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-coffee-900/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl relative">
+      <button
+        id="closeCheckoutModal"
+        aria-label="ปิดหน้าต่างชำระเงิน"
+        class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-cream-50 hover:bg-cream-200 text-coffee-800 flex items-center justify-center transition"
+      >
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Checkout Form View -->
+      <div id="checkoutFormView" class="p-6 sm:p-8">
+        <h2 class="text-xl sm:text-2xl font-bold text-coffee-900 mb-1">สรุปคำสั่งซื้อและชำระเงิน</h2>
+        <p class="text-sm text-coffee-500 mb-6">กรุณากรอกข้อมูลจัดส่งและเลือกวิธีชำระเงินที่สะดวก</p>
+
+        <form id="checkoutForm" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-sm font-medium text-coffee-800 mb-1">ชื่อ - นามสกุล *</label>
+              <input type="text" required placeholder="เช่น สมชาย ใจดี" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-500/30" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-coffee-800 mb-1">เบอร์โทรศัพท์ *</label>
+              <input type="tel" required placeholder="08x-xxx-xxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-500/30" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-coffee-800 mb-1">ที่อยู่จัดส่ง *</label>
+            <textarea required rows="3" placeholder="บ้านเลขที่ ซอย ถนน แขวง/ตำบล เขต/อำเภอ จังหวัด รหัสไปรษณีย์" class="w-full px-3.5 py-2.5 rounded-xl border border-cream-200 bg-cream-50/50 text-sm focus:outline-none focus:ring-2 focus:ring-coffee-500/30"></textarea>
+          </div>
+
+          <!-- Payment Methods -->
+          <div>
+            <label class="block text-sm font-medium text-coffee-800 mb-2">วิธีชำระเงิน *</label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="promptpay" checked class="peer sr-only" />
+                <div class="p-3.5 rounded-2xl border border-cream-200 peer-checked:border-coffee-800 peer-checked:bg-cream-100/70 transition text-center">
+                  <i data-lucide="qr-code" class="w-5 h-5 mx-auto text-coffee-700 mb-1"></i>
+                  <span class="block text-xs font-semibold text-coffee-900">QR พร้อมเพย์</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="card" class="peer sr-only" />
+                <div class="p-3.5 rounded-2xl border border-cream-200 peer-checked:border-coffee-800 peer-checked:bg-cream-100/70 transition text-center">
+                  <i data-lucide="credit-card" class="w-5 h-5 mx-auto text-coffee-700 mb-1"></i>
+                  <span class="block text-xs font-semibold text-coffee-900">บัตรเครดิต/เดบิต</span>
+                </div>
+              </label>
+              <label class="cursor-pointer">
+                <input type="radio" name="paymentMethod" value="cod" class="peer sr-only" />
+                <div class="p-3.5 rounded-2xl border border-cream-200 peer-checked:border-coffee-800 peer-checked:bg-cream-100/70 transition text-center">
+                  <i data-lucide="banknote" class="w-5 h-5 mx-auto text-coffee-700 mb-1"></i>
+                  <span class="block text-xs font-semibold text-coffee-900">เก็บเงินปลายทาง</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Simulated PromptPay Box -->
+          <div id="promptpayBox" class="p-4 rounded-2xl bg-cream-50 border border-cream-200 flex flex-col sm:flex-row items-center gap-4">
+            <img
+              src="https://placehold.co/140x140/23180F/FAF8F5?text=QR+CODE"
+              alt="QR Code พร้อมเพย์จำลอง"
+              class="w-28 h-28 rounded-xl border border-cream-200 shrink-0"
+            />
+            <div class="text-center sm:text-left">
+              <p class="text-sm font-semibold text-coffee-900">สแกน QR Code พร้อมเพย์ (จำลอง)</p>
+              <p class="text-xs text-coffee-500 mt-1">ชื่อบัญชี: บจก. คราฟต์ แอนด์ โรสท์</p>
+              <p class="text-xs text-coffee-500">ยอดที่ต้องชำระ: <strong id="qrAmountText" class="text-coffee-900">฿0</strong></p>
+            </div>
+          </div>
+
+          <!-- Order Summary Strip -->
+          <div class="bg-coffee-900 text-cream-50 rounded-2xl p-4 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-cream-300">ยอดสุทธิที่ต้องชำระ</p>
+              <p id="checkoutTotalText" class="text-xl font-bold text-amber-300">฿0</p>
+            </div>
+            <button
+              type="submit"
+              class="px-6 py-3 rounded-full bg-amber-400 hover:bg-amber-300 text-coffee-900 font-bold text-sm transition active:scale-95"
+            >
+              ยืนยันคำสั่งซื้อ
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success View -->
+      <div id="checkoutSuccessView" class="hidden p-8 sm:p-12 text-center space-y-5">
+        <div class="w-20 h-20 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold text-coffee-900">ขอบคุณสำหรับการสั่งซื้อ!</h2>
+          <p class="text-sm text-coffee-500 mt-2">
+            เราได้รับคำสั่งซื้อของคุณเรียบร้อยแล้ว ทีมงานกำลังจัดเตรียมสินค้าอย่างพิถีพิถัน
+          </p>
+        </div>
+        <div class="inline-block bg-cream-100 border border-cream-200 rounded-2xl px-6 py-3">
+          <span class="block text-xs text-coffee-500">เลขที่คำสั่งซื้อ (Order ID)</span>
+          <span id="orderIdText" class="text-lg font-bold tracking-wider text-coffee-900">CR-2026-0000</span>
+        </div>
+        <div class="pt-2">
+          <button
+            id="finishOrderBtn"
+            class="px-8 py-3 rounded-full bg-coffee-800 hover:bg-coffee-700 text-white font-semibold text-sm transition"
+          >
+            กลับไปเลือกซื้อสินค้าต่อ
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-coffee-900 text-white text-sm px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 border border-white/10">
+      <i data-lucide="check-circle" class="w-4 h-4 text-amber-400"></i>
+      <span id="toastText">เพิ่มลงตะกร้าแล้ว</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Mock Data (สามารถแก้ไขสินค้า ราคา และตัวเลือกตรงนี้เพื่อนำไปปรับใช้ได้ทันที)
+    // =========================================================================
+    const CATEGORIES = ['ทั้งหมด', 'เมล็ดกาแฟ', 'เครื่องดื่มพร้อมดื่ม', 'เบเกอรี่', 'อุปกรณ์ชงกาแฟ'];
+
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        name: 'Chiang Mai Single Origin',
+        category: 'เมล็ดกาแฟ',
+        price: 390,
+        originalPrice: 450,
+        badge: 'ขายดี',
+        badgeColor: 'bg-amber-400 text-coffee-900',
+        rating: 4.9,
+        reviews: 128,
+        shortDesc: 'อาราบิก้า 100% จากดอยช้าง โน้ตช็อกโกแลต คาราเมล และถั่วคั่ว',
+        fullDesc: 'คัดสรรเมล็ดกาแฟอาราบิก้าจากไร่บนดอยช้างที่ความสูง 1,350 เมตร คั่วอย่างพิถีพิถันให้กลิ่นหอมละมุนของดาร์กช็อกโกแลต คาราเมล และอัลมอนด์ ดื่มง่ายได้ทั้งร้อนและเย็น',
+        image: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=800&q=80',
+        options: ['คั่วอ่อน (Light Roast)', 'คั่วกลาง (Medium Roast)', 'คั่วเข้ม (Dark Roast)'],
+        optionLabel: 'ระดับการคั่ว'
+      },
+      {
+        id: 'p2',
+        name: 'House Blend Espresso',
+        category: 'เมล็ดกาแฟ',
+        price: 350,
+        originalPrice: null,
+        badge: 'แนะนำ',
+        badgeColor: 'bg-coffee-800 text-white',
+        rating: 4.8,
+        reviews: 94,
+        shortDesc: 'สูตรเบลนด์ประจำร้าน บอดี้แน่น ครีม่าสวย เหมาะกับเมนูนม',
+        fullDesc: 'การผสมผสานอย่างลงตัวระหว่างเมล็ดกาแฟไทยและบราซิล ให้รสชาติเข้มข้น กลมกล่อม ไม่เปรี้ยวโดด เข้ากันดีมากกับนมสดและเมนูเอสเปรสโซ่เย็น',
+        image: 'https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=800&q=80',
+        options: ['เมล็ดเต็ม (Whole Bean)', 'บดสำหรับ Espresso', 'บดสำหรับ Moka Pot'],
+        optionLabel: 'รูปแบบการบด'
+      },
+      {
+        id: 'p3',
+        name: 'Cold Brew Concentrate',
+        category: 'เครื่องดื่มพร้อมดื่ม',
+        price: 185,
+        originalPrice: 220,
+        badge: 'ลดราคา',
+        badgeColor: 'bg-rose-500 text-white',
+        rating: 4.7,
+        reviews: 76,
+        shortDesc: 'กาแฟสกัดเย็นเข้มข้น 18 ชั่วโมง ดื่มง่าย สดชื่น ไม่ขมบาดคอ',
+        fullDesc: 'กาแฟสกัดเย็นสูตรเข้มข้นที่ผ่านการแช่นานกว่า 18 ชั่วโมงในอุณหภูมิต่ำ เพียงเติมน้ำแข็งและนมหรือน้ำส้มก็พร้อมดื่มได้ทันทีใน 10 วินาที',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+        options: ['ไม่หวาน (0%)', 'หวานน้อย (25%)', 'หวานปกติ (50%)'],
+        optionLabel: 'ระดับความหวาน'
+      },
+      {
+        id: 'p4',
+        name: 'Matcha Oat Latte Bottle',
+        category: 'เครื่องดื่มพร้อมดื่ม',
+        price: 145,
+        originalPrice: null,
+        badge: 'ใหม่',
+        badgeColor: 'bg-emerald-600 text-white',
+        rating: 4.9,
+        reviews: 52,
+        shortDesc: 'มัทฉะเกรดพิธีการจากอูจิ ผสมนมโอ๊ตหอมมัน ปราศจากนมวัว',
+        fullDesc: 'ใช้ผงมัทฉะแท้ 100% จากเมืองอูจิ ประเทศญี่ปุ่น ตีสดใหม่ผสมกับนมโอ๊ตพรีเมียม ให้รสชาติอูมามิ หอมนุ่ม ดื่มได้ทุกวันแบบสบายท้อง',
+        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80',
+        options: ['250 ml', '500 ml (+฿110)'],
+        optionLabel: 'ขนาดขวด'
+      },
+      {
+        id: 'p5',
+        name: 'Artisan Butter Croissant',
+        category: 'เบเกอรี่',
+        price: 95,
+        originalPrice: null,
+        badge: 'ขายดี',
+        badgeColor: 'bg-amber-400 text-coffee-900',
+        rating: 4.9,
+        reviews: 210,
+        shortDesc: 'ครัวซองต์เนยสดฝรั่งเศส AOP กรอบนอกนุ่มใน หอมเนยเต็มคำ',
+        fullDesc: 'อบสดใหม่ทุกเช้าด้วยเนยสดแท้จากฝรั่งเศส รีดแป้งกว่า 27 ชั้นเพื่อให้ได้โพรงอากาศสวย กรอบนอก นุ่มฉ่ำด้านใน คู่หูที่ดีที่สุดสำหรับกาแฟยามเช้า',
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
+        options: ['กล่อง 1 ชิ้น', 'กล่อง 2 ชิ้น', 'กล่อง 4 ชิ้น'],
+        optionLabel: 'ขนาดกล่อง'
+      },
+      {
+        id: 'p6',
+        name: 'Basque Burnt Cheesecake',
+        category: 'เบเกอรี่',
+        price: 165,
+        originalPrice: 190,
+        badge: 'ลดราคา',
+        badgeColor: 'bg-rose-500 text-white',
+        rating: 4.8,
+        reviews: 89,
+        shortDesc: 'ชีสเค้กหน้าไหม้สไตล์บาสก์ เนื้อเนียนนุ่มละลายในปาก',
+        fullDesc: 'ใช้ครีมชีสนำเข้าเกรดพรีเมียม อบด้วยอุณหภูมิสูงให้ผิวด้านบนไหม้หอมคาราเมล ส่วนตรงกลางยังคงความนุ่มเยิ้ม หวานกำลังดี',
+        image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80',
+        options: ['1 ชิ้น (ตัดแบ่ง)', 'ครึ่งปอนด์'],
+        optionLabel: 'ขนาด'
+      },
+      {
+        id: 'p7',
+        name: 'Ceramic V60 Dripper Set',
+        category: 'อุปกรณ์ชงกาแฟ',
+        price: 690,
+        originalPrice: 850,
+        badge: 'ขายดี',
+        badgeColor: 'bg-amber-400 text-coffee-900',
+        rating: 4.9,
+        reviews: 63,
+        shortDesc: 'ดริปเปอร์เซรามิกทรงกรวย พร้อมกระดาษกรอง 40 แผ่น',
+        fullDesc: 'ชุดดริปกาแฟเซรามิกเก็บความร้อนได้ดีเยี่ยม ออกแบบร่องเกลียวด้านในเพื่อการสกัดน้ำกาแฟที่สม่ำเสมอ ให้รสชาติกาแฟสะอาดและชัดเจน',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80',
+        options: ['สีครีม (Cream)', 'สีดำด้าน (Matte Black)'],
+        optionLabel: 'สีสินค้า'
+      },
+      {
+        id: 'p8',
+        name: 'Manual Coffee Grinder Pro',
+        category: 'อุปกรณ์ชงกาแฟ',
+        price: 1290,
+        originalPrice: null,
+        badge: 'ใหม่',
+        badgeColor: 'bg-emerald-600 text-white',
+        rating: 4.8,
+        reviews: 41,
+        shortDesc: 'เครื่องบดกาแฟมือหมุนเฟืองสแตนเลส ปรับความละเอียดได้ 24 ระดับ',
+        fullDesc: 'ตัวเครื่องอะลูมิเนียมน้ำหนักเบา จับถนัดมือ เฟืองบดสแตนเลส CNC คมกริบ ให้ผงกาแฟสม่ำเสมอ พกพาสะดวกสำหรับสายแคมป์ปิ้งและโฮมบรูว์',
+        image: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+        options: ['สีดำ (Obsidian)', 'สีเทาเงิน (Silver)'],
+        optionLabel: 'สีสินค้า'
+      }
+    ];
+
+    const VALID_COUPONS = {
+      'WELCOME10': { type: 'percent', value: 10, label: 'ลด 10%' },
+      'CRAFT50': { type: 'fixed', value: 50, label: 'ลด ฿50' }
+    };
+
+    const FREE_SHIPPING_THRESHOLD = 500;
+    const SHIPPING_FEE = 50;
+
+    // =========================================================================
+    // 2. App State
+    // =========================================================================
+    let state = {
+      selectedCategory: 'ทั้งหมด',
+      searchQuery: '',
+      sortBy: 'featured',
+      cart: JSON.parse(localStorage.getItem('craftRoastCart')) || [],
+      appliedCoupon: null, // e.g. 'WELCOME10'
+      modalProduct: null,
+      modalQty: 1,
+      modalOption: ''
+    };
+
+    // Helper: Format Currency
+    const formatPrice = (num) => `฿${Number(num).toLocaleString('th-TH')}`;
+
+    // Save cart to localStorage
+    const saveCart = () => {
+      localStorage.setItem('craftRoastCart', JSON.stringify(state.cart));
+    };
+
+    // Toast notification
+    let toastTimeout;
+    const showToast = (msg) => {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2600);
+    };
+
+    // Copy Promo Code safely using execCommand fallback
+    window.copyPromoCode = (code) => {
+      const tempInput = document.createElement('input');
+      tempInput.value = code;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(`คัดลอกโค้ด ${code} เรียบร้อยแล้ว!`);
+      } catch {
+        showToast(`โค้ดส่วนลดของคุณคือ ${code}`);
+      }
+      document.body.removeChild(tempInput);
+    };
+
+    // =========================================================================
+    // 3. Render Category Filters & Products
+    // =========================================================================
+    const renderCategories = () => {
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = state.selectedCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition shrink-0 ${
+              isActive
+                ? 'bg-coffee-800 text-white shadow-sm'
+                : 'bg-white text-coffee-700 border border-cream-200 hover:bg-cream-100'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    };
+
+    window.selectCategory = (cat) => {
+      state.selectedCategory = cat;
+      renderCategories();
+      renderProducts();
+    };
+
+    window.resetFilters = () => {
+      state.selectedCategory = 'ทั้งหมด';
+      state.searchQuery = '';
+      state.sortBy = 'featured';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mobileSearchInput').value = '';
+      document.getElementById('sortSelect').value = 'featured';
+      renderCategories();
+      renderProducts();
+    };
+
+    const renderProducts = () => {
+      let filtered = [...PRODUCTS];
+
+      if (state.selectedCategory !== 'ทั้งหมด') {
+        filtered = filtered.filter((p) => p.category === state.selectedCategory);
+      }
+
+      if (state.searchQuery.trim() !== '') {
+        const q = state.searchQuery.trim().toLowerCase();
+        filtered = filtered.filter(
+          (p) =>
+            p.name.toLowerCase().includes(q) ||
+            p.shortDesc.toLowerCase().includes(q) ||
+            p.category.toLowerCase().includes(q)
+        );
+      }
+
+      if (state.sortBy === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (state.sortBy === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
+      const grid = document.getElementById('productGrid');
+      const empty = document.getElementById('emptyState');
+      const countText = document.getElementById('productCountText');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      countText.textContent = `แสดงสินค้า ${filtered.length} รายการ${state.selectedCategory !== 'ทั้งหมด' ? ` ในหมวด "${state.selectedCategory}"` : ''}`;
+      clearBtn.classList.toggle('hidden', state.searchQuery.trim() === '' && state.selectedCategory === 'ทั้งหมด');
+
+      if (filtered.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      grid.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((p) => `
+        <article class="group bg-white rounded-3xl border border-cream-200 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+          <!-- Image -->
+          <div onclick="openProductModal('${p.id}')" class="relative aspect-[4/3] overflow-hidden bg-cream-100 cursor-pointer">
+            <img
+              src="${p.image}"
+              onerror="this.src='https://placehold.co/600x450/F4EFE6/4A3623?text=${encodeURIComponent(p.name)}'"
+              alt="${p.name}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            ${p.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold shadow-sm ${p.badgeColor}">${p.badge}</span>` : ''}
+            <div class="absolute inset-0 bg-coffee-900/0 group-hover:bg-coffee-900/15 transition flex items-center justify-center">
+              <span class="opacity-0 group-hover:opacity-100 transition bg-white/95 text-coffee-900 text-xs font-semibold px-3.5 py-2 rounded-full shadow">
+                ดูรายละเอียด
+              </span>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="p-4 sm:p-5 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-xs text-coffee-500 mb-1.5">
+              <span>${p.category}</span>
+              <span class="flex items-center gap-1 text-amber-500 font-semibold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+                ${p.rating} <span class="text-coffee-400 font-normal">(${p.reviews})</span>
+              </span>
+            </div>
+
+            <h3 onclick="openProductModal('${p.id}')" class="font-bold text-coffee-900 text-base cursor-pointer hover:text-coffee-600 transition line-clamp-1">
+              ${p.name}
+            </h3>
+            <p class="text-xs sm:text-sm text-coffee-500 mt-1 line-clamp-2 flex-1">
+              ${p.shortDesc}
+            </p>
+
+            <div class="mt-4 pt-3 border-t border-cream-100 flex items-center justify-between gap-2">
+              <div class="flex items-baseline gap-2">
+                <span class="text-lg font-bold text-coffee-900">${formatPrice(p.price)}</span>
+                ${p.originalPrice ? `<span class="text-xs text-coffee-400 line-through">${formatPrice(p.originalPrice)}</span>` : ''}
+              </div>
+              <button
+                onclick="quickAddToCart('${p.id}')"
+                class="inline-flex items-center gap-1.5 bg-coffee-800 hover:bg-coffee-700 text-white text-xs font-semibold px-3.5 py-2.5 rounded-full transition active:scale-95 shrink-0"
+              >
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                เพิ่มลงตะกร้า
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    };
+
+    // =========================================================================
+    // 4. Product Quick View Modal
+    // =========================================================================
+    window.openProductModal = (id) => {
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (!product) return;
+
+      state.modalProduct = product;
+      state.modalQty = 1;
+      state.modalOption = product.options[0];
+
+      renderProductModal();
+      const modal = document.getElementById('productModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    };
+
+    const closeProductModal = () => {
+      const modal = document.getElementById('productModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    };
+
+    const renderProductModal = () => {
+      const p = state.modalProduct;
+      const content = document.getElementById('productModalContent');
+      content.innerHTML = `
+        <div class="bg-cream-100 aspect-square md:aspect-auto md:min-h-[420px] relative">
+          <img
+            src="${p.image}"
+            onerror="this.src='https://placehold.co/600x600/F4EFE6/4A3623?text=${encodeURIComponent(p.name)}'"
+            alt="${p.name}"
+            class="w-full h-full object-cover"
+          />
+          ${p.badge ? `<span class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold shadow ${p.badgeColor}">${p.badge}</span>` : ''}
+        </div>
+        <div class="p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-coffee-500 mb-2">
+              <span class="px-2.5 py-0.5 bg-cream-100 rounded-full font-medium">${p.category}</span>
+              <span class="flex items-center gap-1 text-amber-500 font-semibold">
+                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i> ${p.rating} (${p.reviews} รีวิว)
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold text-coffee-900">${p.name}</h2>
+            <div class="flex items-baseline gap-2.5 mt-2">
+              <span class="text-2xl font-bold text-coffee-800">${formatPrice(p.price)}</span>
+              ${p.originalPrice ? `<span class="text-sm text-coffee-400 line-through">${formatPrice(p.originalPrice)}</span>` : ''}
+            </div>
+            <p class="text-sm text-coffee-600 leading-relaxed mt-4">${p.fullDesc}</p>
+
+            <!-- Options -->
+            <div class="mt-5">
+              <p class="text-xs font-semibold text-coffee-800 mb-2">เลือก${p.optionLabel}:</p>
+              <div class="flex flex-wrap gap-2">
+                ${p.options.map((opt) => `
+                  <button
+                    onclick="selectModalOption('${opt}')"
+                    class="px-3.5 py-2 rounded-xl text-xs font-medium border transition ${
+                      state.modalOption === opt
+                        ? 'bg-coffee-800 text-white border-coffee-800'
+                        : 'bg-white text-coffee-700 border-cream-200 hover:bg-cream-50'
+                    }"
+                  >
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Qty & Add -->
+          <div class="mt-6 pt-5 border-t border-cream-200 flex items-center gap-3">
+            <div class="flex items-center border border-cream-200 rounded-full bg-cream-50">
+              <button onclick="changeModalQty(-1)" class="w-10 h-10 flex items-center justify-center text-coffee-800 hover:bg-cream-200 rounded-l-full transition">-</button>
+              <span class="w-8 text-center text-sm font-bold text-coffee-900">${state.modalQty}</span>
+              <button onclick="changeModalQty(1)" class="w-10 h-10 flex items-center justify-center text-coffee-800 hover:bg-cream-200 rounded-r-full transition">+</button>
+            </div>
+            <button
+              onclick="addFromModal()"
+              class="flex-1 py-3 px-5 rounded-full bg-coffee-800 hover:bg-coffee-700 text-white text-sm font-semibold transition shadow active:scale-95"
+            >
+              เพิ่มลงตะกร้า • ${formatPrice(p.price * state.modalQty)}
+            </button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    };
+
+    window.selectModalOption = (opt) => {
+      state.modalOption = opt;
+      renderProductModal();
+    };
+
+    window.changeModalQty = (delta) => {
+      state.modalQty = Math.max(1, state.modalQty + delta);
+      renderProductModal();
+    };
+
+    window.addFromModal = () => {
+      addToCart(state.modalProduct, state.modalOption, state.modalQty);
+      closeProductModal();
+      openCartDrawer();
+    };
+
+    // =========================================================================
+    // 5. Cart Logic & Slide-over Drawer
+    // =========================================================================
+    window.quickAddToCart = (id) => {
+      const product = PRODUCTS.find((p) => p.id === id);
+      if (!product) return;
+      addToCart(product, product.options[0], 1);
+      showToast(`เพิ่ม "${product.name}" ลงตะกร้าแล้ว`);
+    };
+
+    const addToCart = (product, option, qty) => {
+      const existingIndex = state.cart.findIndex(
+        (item) => item.id === product.id && item.option === option
+      );
+      if (existingIndex > -1) {
+        state.cart[existingIndex].qty += qty;
+      } else {
+        state.cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          option,
+          qty
+        });
+      }
+      saveCart();
+      updateCartUI();
+    };
+
+    window.updateCartQty = (index, delta) => {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) {
+        state.cart.splice(index, 1);
+      }
+      saveCart();
+      updateCartUI();
+    };
+
+    window.removeCartItem = (index) => {
+      state.cart.splice(index, 1);
+      saveCart();
+      updateCartUI();
+    };
+
+    const calculateTotals = () => {
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      let discount = 0;
+      if (state.appliedCoupon && VALID_COUPONS[state.appliedCoupon]) {
+        const coupon = VALID_COUPONS[state.appliedCoupon];
+        discount = coupon.type === 'percent' ? Math.round((subtotal * coupon.value) / 100) : coupon.value;
+        discount = Math.min(discount, subtotal);
+      }
+      const afterDiscount = subtotal - discount;
+      const shipping = subtotal === 0 || afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
+      const total = afterDiscount + shipping;
+      return { subtotal, discount, shipping, total };
+    };
+
+    const updateCartUI = () => {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+      document.getElementById('drawerCartCount').textContent = `${totalItems} ชิ้น`;
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      const { subtotal, discount, shipping, total } = calculateTotals();
+
+      // Free shipping bar
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - (subtotal - discount));
+      const progress = Math.min(100, ((subtotal - discount) / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById('freeShippingBar').style.width = `${progress}%`;
+      document.getElementById('freeShippingText').innerHTML =
+        subtotal === 0
+          ? `ช้อปครบ <strong>฿${FREE_SHIPPING_THRESHOLD}</strong> รับสิทธิ์ส่งฟรีทั่วประเทศ!`
+          : remaining === 0
+          ? `<span class="text-emerald-700 font-semibold">ยินดีด้วย! คุณได้รับสิทธิ์จัดส่งฟรีแล้ว 🎉</span>`
+          : `เพิ่มสินค้าอีก <strong>${formatPrice(remaining)}</strong> เพื่อรับสิทธิ์จัดส่งฟรี`;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-16 h-16 rounded-full bg-cream-100 text-coffee-400 flex items-center justify-center mb-4">
+              <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+            </div>
+            <p class="font-semibold text-coffee-900">ตะกร้าสินค้าของคุณยังว่างอยู่</p>
+            <p class="text-xs text-coffee-500 mt-1">ลองเลือกเมล็ดกาแฟหรือเบเกอรี่ที่คุณชอบดูนะครับ</p>
+            <button onclick="closeCartDrawer()" class="mt-5 px-5 py-2.5 rounded-full bg-coffee-800 text-white text-sm font-medium hover:bg-coffee-700 transition">
+              เลือกซื้อสินค้า
+            </button>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = state.cart.map((item, idx) => `
+        <div class="flex gap-3.5 bg-white p-3 rounded-2xl border border-cream-200">
+          <img
+            src="${item.image}"
+            onerror="this.src='https://placehold.co/100x100/F4EFE6/4A3623?text=ITEM'"
+            alt="${item.name}"
+            class="w-20 h-20 rounded-xl object-cover bg-cream-100 shrink-0"
+          />
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="text-sm font-semibold text-coffee-900 truncate">${item.name}</h4>
+                <p class="text-xs text-coffee-500 mt-0.5 truncate">${item.option}</p>
+              </div>
+              <button onclick="removeCartItem(${idx})" aria-label="ลบสินค้า" class="text-coffee-400 hover:text-rose-500 transition">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <div class="flex items-center border border-cream-200 rounded-full bg-cream-50">
+                <button onclick="updateCartQty(${idx}, -1)" class="w-7 h-7 flex items-center justify-center text-sm text-coffee-800 hover:bg-cream-200 rounded-l-full">-</button>
+                <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                <button onclick="updateCartQty(${idx}, 1)" class="w-7 h-7 flex items-center justify-center text-sm text-coffee-800 hover:bg-cream-200 rounded-r-full">+</button>
+              </div>
+              <span class="text-sm font-bold text-coffee-900">${formatPrice(item.price * item.qty)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('subtotalText').textContent = formatPrice(subtotal);
+      const discountRow = document.getElementById('discountRow');
+      if (discount > 0) {
+        discountRow.classList.remove('hidden');
+        document.getElementById('appliedCodeText').textContent = state.appliedCoupon;
+        document.getElementById('discountText').textContent = `-${formatPrice(discount)}`;
+      } else {
+        discountRow.classList.add('hidden');
+      }
+      document.getElementById('shippingText').textContent = shipping === 0 ? 'ฟรี' : formatPrice(shipping);
+      document.getElementById('totalText').textContent = formatPrice(total);
+      lucide.createIcons();
+    };
+
+    const openCartDrawer = () => {
+      document.getElementById('cartOverlay').classList.remove('hidden');
+      document.getElementById('cartDrawer').classList.remove('translate-x-full');
+      document.body.classList.add('overflow-hidden');
+    };
+
+    const closeCartDrawer = () => {
+      document.getElementById('cartOverlay').classList.add('hidden');
+      document.getElementById('cartDrawer').classList.add('translate-x-full');
+      document.body.classList.remove('overflow-hidden');
+    };
+
+    // Apply coupon
+    const applyCoupon = () => {
+      const code = document.getElementById('couponInput').value.trim().toUpperCase();
+      const msg = document.getElementById('couponMessage');
+      msg.classList.remove('hidden', 'text-emerald-600', 'text-rose-500');
+
+      if (!code) {
+        state.appliedCoupon = null;
+        msg.textContent = 'กรุณากรอกโค้ดส่วนลด';
+        msg.classList.add('text-rose-500');
+        updateCartUI();
+        return;
+      }
+
+      if (VALID_COUPONS[code]) {
+        state.appliedCoupon = code;
+        msg.textContent = `ใช้โค้ด ${code} (${VALID_COUPONS[code].label}) สำเร็จ!`;
+        msg.classList.add('text-emerald-600');
+        showToast(`ใช้โค้ดส่วนลด ${code} แล้ว`);
+      } else {
+        state.appliedCoupon = null;
+        msg.textContent = 'ไม่พบโค้ดส่วนลดนี้ (ลองใช้ WELCOME10)';
+        msg.classList.add('text-rose-500');
+      }
+      updateCartUI();
+    };
+
+    // =========================================================================
+    // 6. Checkout Modal
+    // =========================================================================
+    const openCheckoutModal = () => {
+      const { total } = calculateTotals();
+      document.getElementById('checkoutTotalText').textContent = formatPrice(total);
+      document.getElementById('qrAmountText').textContent = formatPrice(total);
+      document.getElementById('checkoutFormView').classList.remove('hidden');
+      document.getElementById('checkoutSuccessView').classList.add('hidden');
+      closeCartDrawer();
+
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    };
+
+    const closeCheckoutModal = () => {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    };
+
+    // =========================================================================
+    // 7. Event Listeners & Init
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategories();
+      renderProducts();
+      updateCartUI();
+      lucide.createIcons();
+
+      // Search inputs
+      const handleSearch = (e) => {
+        state.searchQuery = e.target.value;
+        document.getElementById('searchInput').value = state.searchQuery;
+        document.getElementById('mobileSearchInput').value = state.searchQuery;
+        renderProducts();
+      };
+      document.getElementById('searchInput').addEventListener('input', handleSearch);
+      document.getElementById('mobileSearchInput').addEventListener('input', handleSearch);
+      document.getElementById('clearSearchBtn').addEventListener('click', resetFilters);
+
+      // Sort
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      // Mobile menu
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+      });
+
+      // Cart drawer
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cartOverlay').addEventListener('click', closeCartDrawer);
+      document.getElementById('applyCouponBtn').addEventListener('click', applyCoupon);
+
+      // Product modal
+      document.getElementById('closeProductModal').addEventListener('click', closeProductModal);
+      document.getElementById('productModal').addEventListener('click', (e) => {
+        if (e.target.id === 'productModal') closeProductModal();
+      });
+
+      // Checkout modal
+      document.getElementById('checkoutBtn').addEventListener('click', openCheckoutModal);
+      document.getElementById('closeCheckoutModal').addEventListener('click', closeCheckoutModal);
+      document.getElementById('finishOrderBtn').addEventListener('click', closeCheckoutModal);
+
+      // Toggle PromptPay QR box
+      document.querySelectorAll('input[name="paymentMethod"]').forEach((radio) => {
+        radio.addEventListener('change', (e) => {
+          const qrBox = document.getElementById('promptpayBox');
+          qrBox.classList.toggle('hidden', e.target.value !== 'promptpay');
+        });
+      });
+
+      // Submit checkout form
+      document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const randomNum = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('orderIdText').textContent = `CR-2026-${randomNum}`;
+        document.getElementById('checkoutFormView').classList.add('hidden');
+        document.getElementById('checkoutSuccessView').classList.remove('hidden');
+
+        // Clear cart
+        state.cart = [];
+        state.appliedCoupon = null;
+        document.getElementById('couponInput').value = '';
+        document.getElementById('couponMessage').classList.add('hidden');
+        saveCart();
+        updateCartUI();
+      });
+
+      // Newsletter form
+      document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        e.target.reset();
+        showToast('สมัครรับข่าวสารโปรโมชันเรียบร้อยแล้ว!');
+      });
+    });
+  </script>
+</body>
+</html>
